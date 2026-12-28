@@ -3,7 +3,7 @@ name: Paneli yayınla
 on:
   push:
     branches: [main]
-    paths: ["docs/**"]
+    paths: ["docs/**", "index.html"]
   # Günlük görevin commit'i "push" tetiklemediği için ayrıca izlenir.
   workflow_run:
     workflows: ["Günlük güncelleme"]
