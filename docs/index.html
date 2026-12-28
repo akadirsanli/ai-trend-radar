@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Trend Radar</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--bg:#fff;--ink:#191919;--sub:#666;--grid:#e7e7e7;--base:#c2c2c2;--s:#257de0}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--bg:#191919;--ink:#efefef;--sub:#9c9c9c;--grid:#303030;--base:#474747;--s:#338ced}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1120px;margin:auto;padding:28px 16px 60px}
+h1{font-size:26px;margin:0}h2{font-size:18px;margin:0}
+p{margin:4px 0 0;color:var(--sub);font-size:14px}
+a{color:inherit;text-underline-offset:3px}
+section{background:var(--bg);border-radius:12px;padding:20px;margin-top:16px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px}
+.kpi b{display:block;font-size:27px;font-weight:600;line-height:1.25}.kpi span{color:var(--sub);font-size:13px}
+.bar{display:grid;grid-template-columns:minmax(0,34%) 1fr;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.bar>:first-child{text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar div{display:flex;align-items:center;gap:8px;border-left:1px solid var(--base)}
+.bar i{height:18px;background:var(--s);border-radius:0 4px 4px 0;min-width:4px}
+.bar:hover i{opacity:.8}
+#topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;margin-top:16px}
+#topics h3{font-size:14px;margin:0}#topics svg{display:block;width:100%;height:84px;touch-action:pan-y}
+.ends{display:flex;justify-content:space-between;color:var(--sub);font-size:12px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+input,select,button{font:inherit;color:inherit;background:var(--page);border:1px solid var(--base);border-radius:8px;padding:7px 10px;max-width:100%}
+.scroll{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{color:var(--sub);font-weight:500;text-align:left;font-size:13px}
+th,td{padding:8px 10px 8px 0;border-bottom:1px solid var(--grid);vertical-align:top}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td small{display:block;color:var(--sub);font-size:13px;min-width:200px;max-width:520px;overflow-wrap:anywhere}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:5px 9px;border-radius:6px;display:none;z-index:9;max-width:280px}
+@media(max-width:600px){.kpi{grid-template-columns:1fr 1fr}.kpi b{font-size:21px}.bar{grid-template-columns:1fr;gap:3px}.bar>:first-child{text-align:left}}
+</style></head><body><main>
+<h1>AI Trend Radar</h1><p id="upd">Yükleniyor…</p>
+<section class="kpi" id="kpi"></section>
+<section><h2>En hızlı yükselen yeni projeler</h2><p>Son 90 günde açılanlar: açılıştan bugüne günlük ortalama yıldız</p><div id="rising" style="margin-top:12px"></div></section>
+<section><h2>Konulara göre aylık yeni proje sayısı</h2><p>En az 1 yıldızlı projeler, tamamlanmış son 12 ay. Her konu kendi ölçeğinde, sıfırdan başlar.</p><div id="topics"></div></section>
+<section><h2>Konu karşılaştırması</h2><p>Son 30 günde açılan ve en az 1 yıldız alan projeler. Yeni projelerin yıldız toplamaya daha az vakti olduğundan değişim olduğundan düşük görünür; konuları birbiriyle kıyaslamak için kullanın.</p><div class="scroll"><table id="tt"></table></div></section>
+<section><h2>Programlama dilleri</h2><p>İzlenen proje sayısı, ilk 10 dil</p><div id="langs" style="margin-top:12px"></div></section>
+<section><h2>Tüm projeler</h2>
+<div class="tools"><input id="q" type="search" placeholder="Proje ara" aria-label="Proje ara">
+<select id="ft" aria-label="Konu"><option value="">Tüm konular</option></select>
+<select id="fa" aria-label="Yaş"><option value="">Tüm yaşlar</option><option value="30">Son 30 günde açılan</option><option value="90">Son 90 günde açılan</option></select>
+<select id="so" aria-label="Sıralama"><option value="perday">Günlük ortalama</option><option value="stars">Toplam yıldız</option></select></div>
+<p id="cnt"></p><div class="scroll"><table id="rt"></table></div><button id="more" style="margin-top:14px">Daha fazla göster</button></section>
+</main><div id="tip" role="status"></div>
+<script>
+const $=i=>document.getElementById(i),AY="Oca Şub Mar Nis May Haz Tem Ağu Eyl Eki Kas Ara".split(" ");
+const f=n=>n==null?"–":n.toLocaleString("tr-TR"),mon=m=>AY[+m.slice(5)-1]+" "+m.slice(0,4);
+const pct=n=>n==null?"–":(n>0?"+":n<0?"−":"")+"%"+f(Math.abs(n));
+// Depo adları ve açıklamaları dış veridir; yalnızca textContent ile yazılır.
+function el(t,p={},...k){const e=document.createElement(t);Object.assign(e,p);e.append(...k);return e}
+const repo=r=>el("a",{href:"https://github.com/"+r.name,textContent:r.name});
+function tip(e,t){const b=$("tip");b.textContent=t;b.style.display="block";
+ b.style.left=Math.max(4,Math.min(e.clientX+12,innerWidth-b.offsetWidth-4))+"px";b.style.top=Math.max(4,e.clientY-40)+"px"}
+const hide=()=>$("tip").style.display="none";
+function bars(id,rows){const m=Math.max(...rows.map(r=>r.v));for(const r of rows){
+ const i=el("i");i.style.width=r.v/m*82+"%";const b=el("div",{className:"bar"},r.k,el("div",{},i,f(Math.round(r.v))));
+ b.onpointermove=e=>tip(e,r.t);b.onpointerleave=hide;$(id).append(b)}}
+function row(tag,cells){return el("tr",{},...cells.map(([c,n])=>el(tag,{className:n?"n":""},c)))}
+function line(t,D){const v=D.months.map(m=>D.monthly[t.tag][m]),mx=Math.max(1,...v.filter(x=>x!=null)),N="http://www.w3.org/2000/svg";
+ const W=240,H=84,X=i=>6+i*(W-12)/(v.length-1),Y=n=>H-6-n/mx*(H-16);
+ const s=document.createElementNS(N,"svg");s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.setAttribute("preserveAspectRatio","none");s.setAttribute("role","img");s.setAttribute("aria-label",t.label+": "+v.map((n,i)=>mon(D.months[i])+" "+f(n)).join(", "));
+ const mk=(n,a)=>{const e=document.createElementNS(N,n);for(const k in a)e.setAttribute(k,a[k]);e.setAttribute("vector-effect","non-scaling-stroke");s.append(e);return e};
+ mk("path",{d:`M0 ${H-6}H${W}`,stroke:"var(--base)"});
+ const h=mk("path",{stroke:"var(--sub)",d:""});
+ mk("polyline",{points:v.map((n,i)=>n==null?"":X(i)+","+Y(n)).join(" "),fill:"none",stroke:"var(--s)","stroke-width":2,"stroke-linejoin":"round"});
+ const dot=mk("path",{stroke:"var(--s)","stroke-width":9,"stroke-linecap":"round",d:""});
+ const at=i=>dot.setAttribute("d",v[i]==null?"":`M${X(i)} ${Y(v[i])}h.01`);at(v.length-1);
+ s.onpointermove=e=>{const b=s.getBoundingClientRect(),i=Math.max(0,Math.min(v.length-1,Math.round(((e.clientX-b.left)/b.width*W-6)/(W-12)*(v.length-1))));
+  h.setAttribute("d",`M${X(i)} 0V${H-6}`);at(i);tip(e,mon(D.months[i])+": "+f(v[i])+" yeni proje")};
+ s.onpointerleave=()=>{h.setAttribute("d","");at(v.length-1);hide()};
+ const end=i=>el("span",{textContent:mon(D.months[i])+": "+f(v[i])});
+ return el("div",{},el("h3",{textContent:t.label}),s,el("div",{className:"ends"},end(0),end(v.length-1)))}
+function start(D){
+ $("upd").textContent="GitHub'da yükselen yapay zekâ projeleri. Son güncelleme: "+D.updated;
+ const R=D.repos,fresh=R.filter(r=>r.age<=D.new_days).sort((a,b)=>b.perday-a.perday),T=[...D.topics].sort((a,b)=>(b.growth??-1e9)-(a.growth??-1e9));
+ const A=D.topics.reduce((a,t)=>(t.last30??0)>(a.last30??0)?t:a);
+ for(const[v,l]of[[f(R.length),"izlenen proje"],[f(R.reduce((a,r)=>a+r.stars,0)),"toplam yıldız"],[f(fresh.length),"son 90 günde açılan proje"],[A.label,"son 30 günün en hareketli konusu ("+f(A.last30)+" yeni proje)"]])
+  $("kpi").append(el("div",{},el("b",{textContent:v}),el("span",{textContent:l})));
+ bars("rising",fresh.slice(0,15).map(r=>({k:repo(r),v:r.perday,t:`${f(r.stars)} yıldız, ${r.age} günlük`})));
+ for(const t of D.topics){$("topics").append(line(t,D));$("ft").append(el("option",{value:t.tag,textContent:t.label}))}
+ $("tt").append(row("th",[["Konu"],["Son 30 gün",1],["Önceki 30 gün",1],["Değişim",1],["Toplam proje",1]]),...T.map(t=>row("td",[[t.label],[f(t.last30),1],[f(t.prev30),1],[pct(t.growth),1],[f(t.total),1]])));
+ const L={};for(const r of R)if(r.lang)L[r.lang]=(L[r.lang]||0)+1;
+ bars("langs",Object.entries(L).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([k,v])=>({k:el("span",{textContent:k}),v,t:`${k}: ${f(v)} proje`})));
+ const G=[1,7,30].filter(n=>D.baselines[n]);for(const n of G)$("so").append(el("option",{value:"g"+n,textContent:`Son ${n} gün kazancı`}));
+ let lim=50;const draw=()=>{const q=$("q").value.toLowerCase(),t=$("ft").value,a=+$("fa").value,s=$("so").value;
+  const X=R.filter(r=>(!t||r.topics.includes(t))&&(!a||r.age<=a)&&(!q||(r.name+" "+r.desc).toLowerCase().includes(q))).sort((x,y)=>(y[s]??-1e9)-(x[s]??-1e9));
+  $("cnt").textContent=f(X.length)+" proje";$("more").hidden=X.length<=lim;
+  $("rt").replaceChildren(row("th",[["Proje"],["Dil"],["Yıldız",1],["Günlük ort.",1],...G.map(n=>[n+" gün",1]),["Açılış",1]]),
+   ...X.slice(0,lim).map(r=>row("td",[[el("div",{},repo(r),el("small",{textContent:r.desc}))],[r.lang||"–"],[f(r.stars),1],[f(r.perday),1],...G.map(n=>[r["g"+n]>0?"+"+f(r["g"+n]):f(r["g"+n]),1]),[r.created,1]])))};
+ for(const i of["q","ft","fa","so"])$(i).oninput=()=>{lim=50;draw()};$("more").onclick=()=>{lim+=50;draw()};draw()}
+fetch("data/latest.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(()=>$("upd").textContent="Veri yüklenemedi. Sayfayı yenileyin.");
+</script></body></html>
