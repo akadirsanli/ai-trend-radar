@@ -117,39 +117,39 @@ def main():
     ago = lambda n: today - dt.timedelta(days=n)
     repos = {}
 
-    def add(items, topic):
+    def add(items):
         for it in items:
             if it["stargazers_count"] < MIN_STARS or it["archived"] or it["fork"]:
                 continue
-            r = repos.setdefault(it["id"], {
+            repos.setdefault(it["id"], {
                 "id": it["id"], "name": it["full_name"],
                 "desc": (it["description"] or "")[:200],
                 "lang": it["language"], "stars": it["stargazers_count"],
                 "forks": it["forks_count"], "created": it["created_at"][:10],
-                "topics": []})
-            if topic and topic not in r["topics"]:
-                r["topics"].append(topic)
+                # Projenin kendi etiketleri; hangi sorguda çıktığından bağımsız
+                "topics": [t for t, (_, alias) in TOPICS.items()
+                           if {t, *alias} & set(it.get("topics", []))]})
 
     # Pencereler tam günlerden oluşur; bugün henüz bitmediği için dahil değil.
     topics = []
     for tag, (label, extra) in TOPICS.items():
         print("konu:", tag, flush=True)
         total, items = search(f"topic:{tag}")
-        add(items, tag)
+        add(items)
         last30, items = search(f"topic:{tag} created:{ago(30)}..{ago(1)} {COUNTED}")
-        add(items, tag)
+        add(items)
         prev30, items = search(f"topic:{tag} created:{ago(60)}..{ago(31)} {COUNTED}")
-        add(items, tag)
-        add(search(f"topic:{tag} created:{ago(NEW_DAYS)}..{ago(61)}")[1], tag)
+        add(items)
+        add(search(f"topic:{tag} created:{ago(NEW_DAYS)}..{ago(61)}")[1])
         for alias in extra:
-            add(search(f"topic:{alias}")[1], tag)
-            add(search(f"topic:{alias} created:>={ago(NEW_DAYS)}")[1], tag)
+            add(search(f"topic:{alias}")[1])
+            add(search(f"topic:{alias} created:>={ago(NEW_DAYS)}")[1])
         growth = round((last30 / prev30 - 1) * 100, 1) if last30 is not None and prev30 else None
         topics.append({"tag": tag, "label": label, "total": total,
                        "last30": last30, "prev30": prev30, "growth": growth})
     for kw in KEYWORDS:
         add(search(f"{kw} in:name,description created:>={ago(NEW_DAYS)} "
-                   f"stars:>={MIN_STARS}")[1], None)
+                   f"stars:>={MIN_STARS}")[1])
 
     # Aylık yeni proje sayıları: yalnızca eksik aylar sorgulanır.
     mpath = DATA / "monthly.json"

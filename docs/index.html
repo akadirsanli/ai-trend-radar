@@ -2,95 +2,188 @@
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Trend Radar</title>
+<meta name="description" content="GitHub'da yükselen yapay zekâ projelerinin günlük istatistikleri">
 <style>
-:root{color-scheme:light;--page:#f9f9f9;--bg:#fff;--ink:#191919;--sub:#666;--grid:#e7e7e7;--base:#c2c2c2;--s:#257de0}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--bg:#191919;--ink:#efefef;--sub:#9c9c9c;--grid:#303030;--base:#474747;--s:#338ced}}
+:root{color-scheme:light;--page:#f4f5f7;--bg:#fff;--ink:#191919;--sub:#666;--grid:#e7e7e7;--base:#c2c2c2;--s:#257de0;--s2:#f47230;--wash:#eaf2fc;--good:#006c10}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--bg:#191919;--ink:#efefef;--sub:#9c9c9c;--grid:#303030;--base:#474747;--s:#338ced;--s2:#e76624;--wash:#1c2a3a;--good:#53c556}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1120px;margin:auto;padding:28px 16px 60px}
-h1{font-size:26px;margin:0}h2{font-size:18px;margin:0}
-p{margin:4px 0 0;color:var(--sub);font-size:14px}
-a{color:inherit;text-underline-offset:3px}
-section{background:var(--bg);border-radius:12px;padding:20px;margin-top:16px}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px}
-.kpi b{display:block;font-size:27px;font-weight:600;line-height:1.25}.kpi span{color:var(--sub);font-size:13px}
-.bar{display:grid;grid-template-columns:minmax(0,34%) 1fr;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+main{max-width:1240px;margin:auto;padding:36px 20px 60px}
+header{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:end;margin-bottom:24px}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.02em;margin:0}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 4px}h3{font-size:16px;margin:0}
+p{margin:2px 0 0;color:var(--sub);font-size:14px;max-width:75ch}
+a{color:inherit;text-decoration-color:var(--base);text-underline-offset:3px}a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--s);outline-offset:2px}
+.card{background:var(--bg);border-radius:12px;padding:20px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.wide{grid-column:1/-1}
+.lead{display:grid;grid-template-columns:1.1fr 2fr;gap:28px;align-items:center;padding:26px}
+.lead b.big{display:block;font-size:54px;line-height:1.05;letter-spacing:-.03em;font-weight:650}
+.lead a{font-size:19px;font-weight:600;overflow-wrap:anywhere}
+.lead ol,.rank{list-style:none;margin:0;padding:0}
+.lead li,.rank li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;padding:8px 0;border-bottom:1px solid var(--grid)}
+.lead li:last-child,.rank li:last-child{border:0}.lead li a{font-size:15px;font-weight:500}.rank{margin-top:4px!important}.rank li{font-size:14px}.rank a{overflow-wrap:anywhere}.lead li span,.rank li span{color:var(--sub)}
+.kpi{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:16px}
+.kpi b{display:block;font-size:25px;font-weight:600;line-height:1.25;letter-spacing:-.01em}.kpi span{color:var(--sub);font-size:13px;line-height:1.35;display:block}
+.md{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-top:16px}
+#tt tr[data-t]{cursor:pointer}#tt tr[data-t]:hover,#tt tr.on{background:var(--wash)}
+#tt td,#tt th{padding:7px 8px}#tt td{vertical-align:middle}#tt button{all:unset;cursor:pointer;font-weight:500}#tt button:focus-visible{outline:2px solid var(--s)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.facts b{display:block;font-size:20px;font-weight:600}.facts span{color:var(--sub);font-size:13px}
+.filters{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--page);padding:12px 0;margin-top:10px}
+input,select,.btn{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--base);border-radius:8px;padding:7px 11px;max-width:100%}.btn{cursor:pointer}
+.seg{display:flex;border:1px solid var(--base);border-radius:8px;overflow:hidden;background:var(--bg)}
+.seg button{font:inherit;color:inherit;border:0;background:none;padding:7px 12px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--s);color:#fff}
+.bar{display:grid;grid-template-columns:minmax(0,38%) 1fr;gap:10px;align-items:center;padding:4px 0;font-size:14px}
 .bar>:first-child{text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bar div{display:flex;align-items:center;gap:8px;border-left:1px solid var(--base)}
-.bar i{height:18px;background:var(--s);border-radius:0 4px 4px 0;min-width:4px}
-.bar:hover i{opacity:.8}
-#topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;margin-top:16px}
-#topics h3{font-size:14px;margin:0}#topics svg{display:block;width:100%;height:84px;touch-action:pan-y}
-.ends{display:flex;justify-content:space-between;color:var(--sub);font-size:12px}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-input,select,button{font:inherit;color:inherit;background:var(--page);border:1px solid var(--base);border-radius:8px;padding:7px 10px;max-width:100%}
+.bar .t{border-left:1px solid var(--base);display:grid;gap:2px}.bar .t div{display:flex;align-items:center;gap:8px;line-height:1.2}
+.bar i{height:16px;background:var(--s);border-radius:0 4px 4px 0;min-width:3px}.bar.two i{height:10px}.bar.two{font-size:13px}.bar:hover i{filter:brightness(1.12)}
+.body{margin-top:14px}.body svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+svg text{font-size:12px;fill:var(--sub)}svg text.k{fill:var(--ink);font-weight:500}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--sub);margin-top:8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
 .scroll{overflow-x:auto;margin-top:12px}
 table{border-collapse:collapse;width:100%;font-size:14px}
-th{color:var(--sub);font-weight:500;text-align:left;font-size:13px}
-th,td{padding:8px 10px 8px 0;border-bottom:1px solid var(--grid);vertical-align:top}
+th{color:var(--sub);font-weight:500;text-align:left;font-size:13px;white-space:nowrap}
+th,td{padding:9px 12px 9px 0;border-bottom:1px solid var(--grid);vertical-align:top}
+th button{all:unset;cursor:pointer}th button:hover,th[aria-sort] button{color:var(--ink)}
 .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-td small{display:block;color:var(--sub);font-size:13px;min-width:200px;max-width:520px;overflow-wrap:anywhere}
-#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:5px 9px;border-radius:6px;display:none;z-index:9;max-width:280px}
-@media(max-width:600px){.kpi{grid-template-columns:1fr 1fr}.kpi b{font-size:21px}.bar{grid-template-columns:1fr;gap:3px}.bar>:first-child{text-align:left}}
+td small{display:block;color:var(--sub);font-size:13px;min-width:200px;max-width:560px;overflow-wrap:anywhere}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 10px;border-radius:6px;display:none;z-index:9;max-width:280px;white-space:pre-line}#tip b{display:block;font-size:14px}
+.bot{display:flex;gap:8px;margin-top:14px}footer{margin-top:28px}
+@media(max-width:900px){.grid,.md,.lead{grid-template-columns:minmax(0,1fr)}.kpi{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){main{padding:22px 12px 50px}header{grid-template-columns:1fr}h1{font-size:27px}.card,.lead{padding:16px}.lead b.big{font-size:44px}.kpi{grid-template-columns:1fr 1fr}.kpi b{font-size:21px}
+.bar{grid-template-columns:1fr;gap:3px}.bar>:first-child{text-align:left}.opt{display:none}.filters{padding:8px 0}.filters select{flex:1 1 40%;width:40%}.facts b{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
 </style></head><body><main>
-<h1>AI Trend Radar</h1><p id="upd">Yükleniyor…</p>
-<section class="kpi" id="kpi"></section>
-<section><h2>En hızlı yükselen yeni projeler</h2><p>Son 90 günde açılanlar: açılıştan bugüne günlük ortalama yıldız</p><div id="rising" style="margin-top:12px"></div></section>
-<section><h2>Konulara göre aylık yeni proje sayısı</h2><p>En az 1 yıldızlı projeler, tamamlanmış son 12 ay. Her konu kendi ölçeğinde, sıfırdan başlar.</p><div id="topics"></div></section>
-<section><h2>Konu karşılaştırması</h2><p>Son 30 günde açılan ve en az 1 yıldız alan projeler. Yeni projelerin yıldız toplamaya daha az vakti olduğundan değişim olduğundan düşük görünür; konuları birbiriyle kıyaslamak için kullanın.</p><div class="scroll"><table id="tt"></table></div></section>
-<section><h2>Programlama dilleri</h2><p>İzlenen proje sayısı, ilk 10 dil</p><div id="langs" style="margin-top:12px"></div></section>
-<section><h2>Tüm projeler</h2>
-<div class="tools"><input id="q" type="search" placeholder="Proje ara" aria-label="Proje ara">
-<select id="ft" aria-label="Konu"><option value="">Tüm konular</option></select>
-<select id="fa" aria-label="Yaş"><option value="">Tüm yaşlar</option><option value="30">Son 30 günde açılan</option><option value="90">Son 90 günde açılan</option></select>
-<select id="so" aria-label="Sıralama"><option value="perday">Günlük ortalama</option><option value="stars">Toplam yıldız</option></select></div>
-<p id="cnt"></p><div class="scroll"><table id="rt"></table></div><button id="more" style="margin-top:14px">Daha fazla göster</button></section>
-</main><div id="tip" role="status"></div>
+<header><div><h1>AI Trend Radar</h1><p>GitHub'da yükselen yapay zekâ projeleri, her gün yeniden ölçülür.</p></div><p id="upd">Yükleniyor…</p></header>
+<div id="app" hidden>
+<section class="card lead" id="lead"></section>
+
+<h2>Konuların yönü</h2><p>Her ay açılan ve en az 1 yıldız alan yeni projeler. Ayrıntısını görmek için bir konu seçin.</p>
+<div class="md"><section class="card"><div class="scroll" style="margin:0"><table id="tt"></table></div>
+<p style="margin-top:12px">Yeni projelerin yıldız toplamaya daha az vakti olduğundan 30 günlük değişim olduğundan düşük görünür; konuları birbiriyle kıyaslamak için kullanın.</p></section>
+<section class="card"><h3 id="mh"></h3><p>Aylık yeni proje, tamamlanmış son 12 ay</p><div class="body" id="mc"></div><div class="facts" id="mf"></div><h3 style="margin-top:22px">Bu konuda en hızlı yükselenler</h3><ol class="rank" id="mr"></ol></section></div>
+
+<h2>İzlenen projelerin istatistikleri</h2><p id="scope"></p>
+<div class="filters"><div class="seg" id="fa" role="group" aria-label="Projenin yaşı"></div><select id="ft" aria-label="Konu"><option value="">Tüm konular</option></select><select id="fl" aria-label="Dil"><option value="">Tüm diller</option></select></div>
+<section class="card kpi" id="kpi" style="margin-top:4px"></section>
+<div class="grid">
+<section class="card"><h3>Günde en çok yıldız toplayanlar</h3><p>Açılıştan bugüne günlük ortalama yıldız</p><div class="body" id="rising"></div></section>
+<section class="card"><h3>Yaş ve yıldız</h3><p id="scp"></p><div class="body" id="scatter"></div></section>
+<section class="card"><h3>Yıldız dağılımı</h3><p id="hip"></p><div class="body" id="hist"></div></section>
+<section class="card"><h3>Diller: yeni ve eski projeler</h3><p id="lap"></p><div class="legend" id="lal"></div><div class="body" id="langs"></div></section>
+<section class="card wide"><h3 id="coh"></h3><p id="cop"></p><div class="body" id="co"></div></section>
+<section class="card wide"><h3>Proje listesi</h3><p id="cnt"></p><div class="bot"><input id="q" type="search" placeholder="Listede ara" aria-label="Listede ara"><button class="btn" id="csv">CSV indir</button></div>
+<div class="scroll"><table id="rt"></table></div><div class="bot"><button class="btn" id="more">Daha fazla göster</button></div></section>
+</div>
+<footer><p>Liste GitHub'ın tamamı değildir: her aramadan en çok yıldızlı 100 proje alınır, en az 50 yıldızı olanlar izlenir. Bu yüzden medyan ve dağılımlar yalnızca bu listeyi anlatır. Sahte yıldızlar ayıklanmaz. <a href="https://github.com/akadirsanli/ai-trend-radar">Yöntem ve kaynak kod</a></p></footer>
+</div></main><div id="tip" role="status"></div>
 <script>
 const $=i=>document.getElementById(i),AY="Oca Şub Mar Nis May Haz Tem Ağu Eyl Eki Kas Ara".split(" ");
-const f=n=>n==null?"–":n.toLocaleString("tr-TR"),mon=m=>AY[+m.slice(5)-1]+" "+m.slice(0,4);
-const pct=n=>n==null?"–":(n>0?"+":n<0?"−":"")+"%"+f(Math.abs(n));
+const f=(n,d=1)=>n==null?"–":n.toLocaleString("tr-TR",{maximumFractionDigits:d}),mon=m=>AY[+m.slice(5)-1]+" "+m.slice(0,4);
+const kisa=n=>n>=1e6?f(n/1e6)+" Mn":n>=1e4?f(n/1e3,0)+" B":f(n,0);
+const pct=n=>n==null?"–":(n>0?"+":n<0?"−":"")+"%"+f(Math.abs(n)),yuz=x=>"%"+f(x*100,x<.1?1:0);
+const med=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 // Depo adları ve açıklamaları dış veridir; yalnızca textContent ile yazılır.
 function el(t,p={},...k){const e=document.createElement(t);Object.assign(e,p);e.append(...k);return e}
+const wid=i=>Math.max(240,$(i).clientWidth||460);
+const NS="http://www.w3.org/2000/svg";
+function sv(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.append(e);return e}
 const repo=r=>el("a",{href:"https://github.com/"+r.name,textContent:r.name});
-function tip(e,t){const b=$("tip");b.textContent=t;b.style.display="block";
- b.style.left=Math.max(4,Math.min(e.clientX+12,innerWidth-b.offsetWidth-4))+"px";b.style.top=Math.max(4,e.clientY-40)+"px"}
+function tip(e,v,l){const b=$("tip");b.replaceChildren(el("b",{textContent:v}),l);b.style.display="block";
+ const x=e.clientX??e.target.getBoundingClientRect().left,y=e.clientY??e.target.getBoundingClientRect().top;
+ b.style.left=Math.max(4,Math.min(x+14,innerWidth-b.offsetWidth-4))+"px";b.style.top=(y-b.offsetHeight-12<4?y+18:y-b.offsetHeight-12)+"px"}
 const hide=()=>$("tip").style.display="none";
-function bars(id,rows){const m=Math.max(...rows.map(r=>r.v));for(const r of rows){
- const i=el("i");i.style.width=r.v/m*82+"%";const b=el("div",{className:"bar"},r.k,el("div",{},i,f(Math.round(r.v))));
- b.onpointermove=e=>tip(e,r.t);b.onpointerleave=hide;$(id).append(b)}}
-function row(tag,cells){return el("tr",{},...cells.map(([c,n])=>el(tag,{className:n?"n":""},c)))}
-function line(t,D){const v=D.months.map(m=>D.monthly[t.tag][m]),mx=Math.max(1,...v.filter(x=>x!=null)),N="http://www.w3.org/2000/svg";
- const W=240,H=84,X=i=>6+i*(W-12)/(v.length-1),Y=n=>H-6-n/mx*(H-16);
- const s=document.createElementNS(N,"svg");s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.setAttribute("preserveAspectRatio","none");s.setAttribute("role","img");s.setAttribute("aria-label",t.label+": "+v.map((n,i)=>mon(D.months[i])+" "+f(n)).join(", "));
- const mk=(n,a)=>{const e=document.createElementNS(N,n);for(const k in a)e.setAttribute(k,a[k]);e.setAttribute("vector-effect","non-scaling-stroke");s.append(e);return e};
- mk("path",{d:`M0 ${H-6}H${W}`,stroke:"var(--base)"});
- const h=mk("path",{stroke:"var(--sub)",d:""});
- mk("polyline",{points:v.map((n,i)=>n==null?"":X(i)+","+Y(n)).join(" "),fill:"none",stroke:"var(--s)","stroke-width":2,"stroke-linejoin":"round"});
- const dot=mk("path",{stroke:"var(--s)","stroke-width":9,"stroke-linecap":"round",d:""});
- const at=i=>dot.setAttribute("d",v[i]==null?"":`M${X(i)} ${Y(v[i])}h.01`);at(v.length-1);
- s.onpointermove=e=>{const b=s.getBoundingClientRect(),i=Math.max(0,Math.min(v.length-1,Math.round(((e.clientX-b.left)/b.width*W-6)/(W-12)*(v.length-1))));
-  h.setAttribute("d",`M${X(i)} 0V${H-6}`);at(i);tip(e,mon(D.months[i])+": "+f(v[i])+" yeni proje")};
- s.onpointerleave=()=>{h.setAttribute("d","");at(v.length-1);hide()};
- const end=i=>el("span",{textContent:mon(D.months[i])+": "+f(v[i])});
- return el("div",{},el("h3",{textContent:t.label}),s,el("div",{className:"ends"},end(0),end(v.length-1)))}
-function start(D){
- $("upd").textContent="GitHub'da yükselen yapay zekâ projeleri. Son güncelleme: "+D.updated;
- const R=D.repos,fresh=R.filter(r=>r.age<=D.new_days).sort((a,b)=>b.perday-a.perday),T=[...D.topics].sort((a,b)=>(b.growth??-1e9)-(a.growth??-1e9));
- const A=D.topics.reduce((a,t)=>(t.last30??0)>(a.last30??0)?t:a);
- for(const[v,l]of[[f(R.length),"izlenen proje"],[f(R.reduce((a,r)=>a+r.stars,0)),"toplam yıldız"],[f(fresh.length),"son 90 günde açılan proje"],[A.label,"son 30 günün en hareketli konusu ("+f(A.last30)+" yeni proje)"]])
-  $("kpi").append(el("div",{},el("b",{textContent:v}),el("span",{textContent:l})));
- bars("rising",fresh.slice(0,15).map(r=>({k:repo(r),v:r.perday,t:`${f(r.stars)} yıldız, ${r.age} günlük`})));
- for(const t of D.topics){$("topics").append(line(t,D));$("ft").append(el("option",{value:t.tag,textContent:t.label}))}
- $("tt").append(row("th",[["Konu"],["Son 30 gün",1],["Önceki 30 gün",1],["Değişim",1],["Toplam proje",1]]),...T.map(t=>row("td",[[t.label],[f(t.last30),1],[f(t.prev30),1],[pct(t.growth),1],[f(t.total),1]])));
- const L={};for(const r of R)if(r.lang)L[r.lang]=(L[r.lang]||0)+1;
- bars("langs",Object.entries(L).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([k,v])=>({k:el("span",{textContent:k}),v,t:`${k}: ${f(v)} proje`})));
- const G=[1,7,30].filter(n=>D.baselines[n]);for(const n of G)$("so").append(el("option",{value:"g"+n,textContent:`Son ${n} gün kazancı`}));
- let lim=50;const draw=()=>{const q=$("q").value.toLowerCase(),t=$("ft").value,a=+$("fa").value,s=$("so").value;
-  const X=R.filter(r=>(!t||r.topics.includes(t))&&(!a||r.age<=a)&&(!q||(r.name+" "+r.desc).toLowerCase().includes(q))).sort((x,y)=>(y[s]??-1e9)-(x[s]??-1e9));
-  $("cnt").textContent=f(X.length)+" proje";$("more").hidden=X.length<=lim;
-  $("rt").replaceChildren(row("th",[["Proje"],["Dil"],["Yıldız",1],["Günlük ort.",1],...G.map(n=>[n+" gün",1]),["Açılış",1]]),
-   ...X.slice(0,lim).map(r=>row("td",[[el("div",{},repo(r),el("small",{textContent:r.desc}))],[r.lang||"–"],[f(r.stars),1],[f(r.perday),1],...G.map(n=>[r["g"+n]>0?"+"+f(r["g"+n]):f(r["g"+n]),1]),[r.created,1]])))};
- for(const i of["q","ft","fa","so"])$(i).oninput=()=>{lim=50;draw()};$("more").onclick=()=>{lim+=50;draw()};draw()}
-fetch("data/latest.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(()=>$("upd").textContent="Veri yüklenemedi. Sayfayı yenileyin.");
+const hover=(n,v,l)=>{n.onpointermove=e=>tip(e,v,l);n.onpointerleave=hide;n.onfocus=e=>tip(e,v,l);n.onblur=hide};
+const empty=b=>b.replaceChildren(el("p",{textContent:"Bu seçimde proje yok."}));
+function bars(id,rows){const b=$(id);if(!rows.length)return empty(b);const mx=Math.max(...rows.flatMap(r=>r.v.map(x=>x[0])))||1;
+ b.replaceChildren(...rows.map(r=>{const t=el("div",{className:"t"},...r.v.map(([v,s],k)=>{const i=el("i");i.style.width=v/mx*80+"%";if(k)i.style.background="var(--s2)";return el("div",{},i,s)}));
+  const d=el("div",{className:"bar"+(r.v.length>1?" two":"")},r.k,t);hover(d,r.h,r.t);return d}))}
+let D,R,topic,age=90,sort="perday",dir=-1,lim=30,cur=[];
+
+function spark(v){const s=document.createElementNS(NS,"svg"),m=Math.max(1,...v);for(const[k,x]of Object.entries({viewBox:"0 0 84 24",width:84,height:24,"aria-hidden":"true"}))s.setAttribute(k,x);
+ const P=v.map((n,i)=>[3+i*78/(v.length-1),21-(n||0)/m*18]);sv(s,"polyline",{points:P.map(p=>p.join()).join(" "),fill:"none",stroke:"var(--s)","stroke-width":1.5,"stroke-linejoin":"round"});sv(s,"circle",{cx:P.at(-1)[0],cy:P.at(-1)[1],r:2.5,fill:"var(--s)"});return s}
+const series=t=>D.months.map(m=>D.monthly[t][m]);
+function topics(){const T=[...D.topics].sort((a,b)=>(b.last30??0)-(a.last30??0));
+ const cell=(c,n,x="")=>el("td",{className:(n?"n ":"")+x},c),h=(c,n,x="")=>el("th",{className:(n?"n ":"")+x,textContent:c});
+ $("tt").replaceChildren(el("tr",{},h("Konu"),h("12 ay",0,"opt"),h("Son 30 gün",1),h("Değişim",1),h("Toplam",1,"opt")),...T.map(t=>{
+  const b=el("button",{textContent:t.label}),r=el("tr",{className:t.tag==topic?"on":""},cell(b),cell(spark(series(t.tag)),0,"opt"),cell(f(t.last30),1),cell(pct(t.growth),1),cell(kisa(t.total),1,"opt"));
+  b.setAttribute("aria-pressed",t.tag==topic);r.dataset.t=t.tag;r.onclick=()=>{topic=t.tag;topics();[...$("tt").querySelectorAll("button")].find(x=>x.textContent==t.label).focus({preventScroll:true})};return r}));
+ month(D.topics.find(t=>t.tag==topic))}
+function ticks(mx){const p=10**Math.floor(Math.log10(mx)),s=[.2,.5,1,2,5].map(k=>k*p).find(k=>mx/k<=4.5);const o=[];for(let i=0;i<=mx+1e-9;i+=s)o.push(i);return o}
+function month(t){$("mh").textContent=t.label;const v=series(t.tag),mx=Math.max(1,...v),W=wid("mc"),H=250,L=44,B=24,T=16,bw=(W-L)/v.length,Y=n=>H-B-n/mx*(H-B-T);
+ const s=document.createElementNS(NS,"svg");s.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ for(const k of ticks(mx)){sv(s,"path",{d:`M${L} ${Y(k)}H${W}`,stroke:k?"var(--grid)":"var(--base)"});sv(s,"text",{x:L-8,y:Y(k)+4,"text-anchor":"end"},mx>=1e4?kisa(k):f(k,0))}
+ v.forEach((n,i)=>{const x=L+i*bw,w=Math.min(24,bw-6),a=x+(bw-w)/2,y=Math.min(Y(n||0),H-B-4),g=sv(s,"g",{tabindex:0,"aria-label":mon(D.months[i])+": "+f(n)});
+  sv(g,"rect",{x,y:T,width:bw,height:H-T-B,fill:"transparent"});if(n)sv(g,"path",{d:`M${a} ${H-B}V${y+4}q0-4 4-4h${w-8}q4 0 4 4V${H-B}z`,fill:"var(--s)"});
+  if(i%2)sv(s,"text",{x:x+bw/2,y:H-6,"text-anchor":"middle"},AY[+D.months[i].slice(5)-1]);const p=v[i-1];
+  hover(g,f(n)+" yeni proje",mon(D.months[i])+(p?"\nÖnceki aya göre "+pct((n/p-1)*100):""))});
+ $("mc").replaceChildren(s);const pk=v.indexOf(mx),fact=(b,l)=>el("div",{},el("b",{textContent:b}),el("span",{textContent:l}));
+ $("mf").replaceChildren(fact(v[0]?f(v.at(-1)/v[0])+" kat":"–",`${mon(D.months[0])} ile ${mon(D.months.at(-1))} arası`),fact(mon(D.months[pk]),"en yoğun ay ("+f(mx)+")"),fact(f(v.reduce((a,b)=>a+(b||0),0)/v.length,0),"aylık ortalama"));
+ $("mr").replaceChildren(...R.filter(r=>r.age<=D.new_days&&r.topics.includes(t.tag)).sort((a,b)=>b.perday-a.perday).slice(0,4).map((r,i)=>el("li",{},el("span",{textContent:i+1}),repo(r),el("span",{textContent:f(r.perday,0)+" / gün"}))))}
+
+function scatter(X){const b=$("scatter"),lin=age>0;$("scp").textContent="Her nokta bir proje. Yıldız ekseni logaritmik"+(lin?"":", yaş ekseni de öyle. Eski projeler yalnızca kendi konusunda ilk 100'deyse listeye girer; 90. gündeki kopukluk bundandır")+".";if(!X.length)return empty(b);
+ const W=wid("scatter"),H=340,L=44,B=38,T=14,Rr=12,xm=lin?age:Math.max(...X.map(r=>r.age),10),ym=Math.log10(Math.max(...X.map(r=>r.stars))*1.3),y0=Math.log10(D.min_stars);
+ const x=a=>L+(lin?a/xm:Math.log10(a)/Math.log10(xm))*(W-L-Rr),y=n=>H-B-(Math.log10(n)-y0)/(ym-y0)*(H-B-T);
+ const s=document.createElementNS(NS,"svg");s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.setAttribute("role","img");s.setAttribute("aria-label","Proje yaşı ile yıldız sayısı; değerler aşağıdaki listede de var");
+ for(let k=2;k<=ym;k++){sv(s,"path",{d:`M${L} ${y(10**k)}H${W-Rr}`,stroke:"var(--grid)"});sv(s,"text",{x:L-8,y:y(10**k)+4,"text-anchor":"end"},kisa(10**k))}
+ sv(s,"path",{d:`M${L} ${H-B}H${W-Rr}`,stroke:"var(--base)"});
+ for(const[k,l]of lin?[0,1,2,3].map(i=>[xm*i/3,f(xm*i/3,0)]):[[1,"1 gün"],[7,"1 hafta"],[30,"1 ay"],[365,"1 yıl"],[1825,"5 yıl"]].filter(k=>k[0]<=xm))sv(s,"text",{x:x(k),y:H-B+17,"text-anchor":"middle"},l);
+ if(lin)sv(s,"text",{x:(W+L)/2,y:H-3,"text-anchor":"middle"},"Açılıştan bu yana geçen gün");
+ for(const r of X)sv(s,"circle",{cx:x(r.age).toFixed(1),cy:y(r.stars).toFixed(1),r:2.6,fill:"var(--s)","fill-opacity":.38});
+ const used=[];for(const r of [...X].sort((a,b)=>b.stars-a.stars).slice(0,12)){const n=r.name.split("/")[1].slice(0,22),px=x(r.age),py=y(r.stars),w=n.length*6.4,end=px+w+10>W,x0=end?px-w-8:px+8;
+  if(x0<L||used.length>4||used.some(u=>Math.abs(u[1]-py)<18&&x0-16<u[0]+u[2]&&u[0]-16<x0+w))continue;used.push([x0,py,w]);sv(s,"circle",{cx:px,cy:py,r:4.5,fill:"var(--s)",stroke:"var(--bg)","stroke-width":2});sv(s,"text",{x:end?px-8:px+8,y:py+4,class:"k","text-anchor":end?"end":"start"},n)}
+ const m=sv(s,"circle",{r:6,fill:"none",stroke:"var(--ink)","stroke-width":2,visibility:"hidden"});let near=null;
+ s.onpointermove=e=>{const c=s.getBoundingClientRect(),mx=(e.clientX-c.left)/c.width*W,my=(e.clientY-c.top)/c.height*H;let bd=900;near=null;for(const r of X){const d=(x(r.age)-mx)**2+(y(r.stars)-my)**2;if(d<bd){bd=d;near=r}}
+  if(!near){m.setAttribute("visibility","hidden");return hide()}m.setAttribute("cx",x(near.age));m.setAttribute("cy",y(near.stars));m.setAttribute("visibility","visible");tip(e,f(near.stars)+" yıldız",near.name+"\n"+f(near.age)+" günlük, günde "+f(near.perday))};
+ s.onpointerleave=()=>{m.setAttribute("visibility","hidden");hide()};b.replaceChildren(s)}
+
+function hist(X){const b=$("hist"),E=[50,100,250,500,1e3,2500,5e3,1e4,25e3,5e4,1e5,Infinity];if(!X.length){$("hip").textContent="";return empty(b)}
+ const n=E.slice(0,-1).map((a,i)=>X.filter(r=>r.stars>=a&&r.stars<E[i+1]).length),mx=Math.max(...n),W=wid("hist"),H=300,L=40,B=40,T=18,bw=(W-L)/n.length,Y=v=>H-B-v/mx*(H-B-T),M=med(X.map(r=>r.stars));
+ $("hip").textContent=`Yıldız aralığına göre proje sayısı. Projelerin yarısı ${f(M,0)} yıldızın altında.`;
+ const s=document.createElementNS(NS,"svg");s.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ for(const k of ticks(mx)){if(k%1)continue;sv(s,"path",{d:`M${L} ${Y(k)}H${W}`,stroke:k?"var(--grid)":"var(--base)"});sv(s,"text",{x:L-8,y:Y(k)+4,"text-anchor":"end"},f(k,0))}
+ n.forEach((v,i)=>{const x=L+i*bw,y=Math.min(Y(v),H-B-4),w=bw-2,g=sv(s,"g",{tabindex:0}),rg=E[i+1]==Infinity?f(E[i])+" ve üzeri yıldız":f(E[i])+"–"+f(E[i+1]-1)+" yıldız";g.setAttribute("aria-label",rg+": "+f(v)+" proje");
+  sv(g,"rect",{x,y:T,width:bw,height:H-T-B,fill:"transparent"});if(v)sv(g,"path",{d:`M${x+1} ${H-B}V${y+4}q0-4 4-4h${w-8}q4 0 4 4V${H-B}z`,fill:"var(--s)"});
+  if(W>440||!(i%2))sv(s,"text",{x:x+2,y:H-B+17,"text-anchor":"middle"},kisa(E[i]).replace(" B","B"));hover(g,f(v)+" proje",rg+"\nListenin "+yuz(v/X.length)+" kadarı")});
+ sv(s,"text",{x:(W+L)/2,y:H-3,"text-anchor":"middle"},"Yıldız sayısı (aralığın başlangıcı)");b.replaceChildren(s)}
+
+function langs(P){const N=P.filter(r=>r.age<=D.new_days&&r.lang),O=P.filter(r=>r.age>D.new_days&&r.lang),c=(A,l)=>A.filter(r=>r.lang==l).length;
+ $("lap").textContent="Dili belli olan projelerdeki pay. Bu grafikte yalnızca konu filtresi geçerlidir.";
+ $("lal").replaceChildren(...[["--s",`Son ${D.new_days} günde açılan (${f(N.length)})`],["--s2",`Daha eski (${f(O.length)})`]].map(([v,t])=>{const i=el("i");i.style.background=`var(${v})`;return el("span",{},i,t)}));
+ const S=l=>[c(N,l)/(N.length||1),c(O,l)/(O.length||1)];
+ bars("langs",[...new Set([...N,...O].map(r=>r.lang))].map(l=>[l,...S(l)]).sort((a,b)=>b[1]+b[2]-a[1]-a[2]).slice(0,8).map(([l,a,o])=>({k:el("span",{textContent:l}),v:[[a,yuz(a)],[o,yuz(o)]],h:l,t:`Yeni projelerde ${yuz(a)}\nEski projelerde ${yuz(o)}`})))}
+
+function together(X,t){const lab=D.topics.find(k=>k.tag==t)?.label;$("coh").textContent=t?lab+" ile birlikte geçen konular":"Projelerin konulara dağılımı";
+ $("cop").textContent=t?"Bu projelerin ne kadarı öteki konunun da etiketini taşıyor":"Projelerin ne kadarı bu konunun etiketini taşıyor. Bir proje birden çok konuda olabilir.";
+ if(!X.length)return empty($("co"));
+ bars("co",D.topics.filter(k=>k.tag!=t).map(k=>{const A=X.filter(r=>r.topics.includes(k.tag));return{k:el("span",{textContent:k.label}),v:[[A.length/X.length,yuz(A.length/X.length)]],h:f(A.length)+" proje",t:"Medyan yıldız: "+f(med(A.map(r=>r.stars)),0)}}).sort((a,b)=>b.v[0][0]-a.v[0][0]))}
+
+function table(){const q=$("q").value.toLocaleLowerCase("tr"),X=cur.filter(r=>!q||(r.name+" "+r.desc).toLocaleLowerCase("tr").includes(q));
+ const G=[1,7,30].filter(n=>D.baselines[n]),C=[["name","Proje"],["lang","Dil"],["stars","Yıldız",1],["perday","Günlük ort.",1],...G.map(n=>["g"+n,`Son ${n} gün`,1]),["forks","Çatal",1],["created","Açılış",1]];
+ X.sort((a,b)=>{const x=a[sort],y=b[sort];return x==null?1:y==null?-1:(typeof x=="string"?x.localeCompare(y,"tr"):x-y)*dir});
+ $("cnt").textContent=f(X.length)+" proje. Sıralamak için başlıklara basın.";$("more").hidden=X.length<=lim;
+ $("rt").replaceChildren(el("tr",{},...C.map(([k,l,n])=>{const b=el("button",{textContent:l+(sort==k?dir<0?" ↓":" ↑":"")}),h=el("th",{className:n?"n":""},b);if(sort==k)h.setAttribute("aria-sort",dir<0?"descending":"ascending");
+  b.onclick=()=>{dir=sort==k?-dir:n?-1:1;sort=k;table()};return h})),
+  ...X.slice(0,lim).map(r=>el("tr",{},...C.map(([k,,n])=>el("td",{className:n?"n":""},k=="name"?el("div",{},repo(r),el("small",{textContent:r.desc})):k[0]=="g"&&r[k]>0?"+"+f(r[k]):typeof r[k]=="number"?f(r[k]):r[k]||"–")))));return X}
+
+function draw(){const t=$("ft").value,l=$("fl").value,P=R.filter(r=>(!t||r.topics.includes(t))&&(!l||r.lang==l));cur=P.filter(r=>!age||r.age<=age);lim=30;
+ const st=cur.map(r=>r.stars).sort((a,b)=>b-a),sum=st.reduce((a,b)=>a+b,0),top=st.slice(0,Math.ceil(st.length/10)).reduce((a,b)=>a+b,0);
+ $("kpi").replaceChildren(...[[f(cur.length),"proje"],[kisa(sum),"toplam yıldız"],[f(med(st),0),"medyan yıldız"],[f(med(cur.map(r=>r.perday))),"medyan günlük yıldız"],[sum?yuz(top/sum):"–","yıldızların ilk %10'daki projelerde toplanan payı"],[sum?f(cur.reduce((a,r)=>a+r.forks,0)/sum*100):"–","100 yıldıza düşen çatal (fork)"]].map(([b,s])=>el("div",{},el("b",{textContent:b}),el("span",{textContent:s}))));
+ bars("rising",[...cur].sort((a,b)=>b.perday-a.perday).slice(0,12).map(r=>({k:repo(r),v:[[r.perday,f(r.perday,r.perday<10?1:0)]],h:r.name,t:`${f(r.stars)} yıldız, ${f(r.age)} günlük`})));
+ scatter(cur);hist(cur);langs(R.filter(r=>!t||r.topics.includes(t)));together(cur,t);table()}
+
+function start(d){D=d;R=d.repos;$("upd").textContent="Son güncelleme: "+D.updated;$("app").hidden=false;
+ const W=R.filter(r=>r.age<=30).sort((a,b)=>b.perday-a.perday),w=W[0];
+ if(w)$("lead").append(el("div",{},el("p",{textContent:"Son 30 günün en hızlı yükseleni"}),el("b",{className:"big",textContent:f(w.perday,0)}),el("p",{textContent:"yıldız, günlük ortalama"}),el("div",{style:"margin-top:12px"},repo(w)),el("p",{textContent:w.desc}),el("p",{textContent:`${f(w.age)} günde ${f(w.stars)} yıldız`})),
+  el("ol",{},...W.slice(1,7).map((r,i)=>el("li",{},el("span",{textContent:i+2}),repo(r),el("span",{textContent:f(r.perday,0)+" / gün"})))));
+ topic=D.topics.reduce((a,t)=>(t.last30??0)>(a.last30??0)?t:a).tag;topics();
+ $("scope").textContent=`${f(R.length)} projelik liste. Aşağıdaki sayılar ve grafikler seçtiğiniz filtreye göre hesaplanır.`;
+ for(const t of D.topics)$("ft").append(el("option",{value:t.tag,textContent:t.label}));
+ const L={};for(const r of R)if(r.lang)L[r.lang]=(L[r.lang]||0)+1;for(const[k]of Object.entries(L).sort((a,b)=>b[1]-a[1]).slice(0,20))$("fl").append(el("option",{value:k,textContent:k}));
+ for(const[a,l]of[[7,"7 gün"],[30,"30 gün"],[90,"90 gün"],[0,"Tümü"]]){const b=el("button",{textContent:l});b.setAttribute("aria-pressed",a==age);b.onclick=()=>{age=a;for(const x of $("fa").children)x.setAttribute("aria-pressed",x==b);draw()};$("fa").append(b)}
+ $("ft").onchange=$("fl").onchange=draw;$("q").oninput=()=>{lim=30;table()};$("more").onclick=()=>{lim+=50;table()};
+ $("csv").onclick=()=>{const K=["name","lang","stars","forks","perday","age","created"],a=el("a",{download:"ai-trend-radar.csv",href:URL.createObjectURL(new Blob(["\ufeff"+[["proje","dil","yildiz","catal","gunluk_ortalama","yas_gun","acilis"],...table().map(r=>K.map(k=>typeof r[k]=="number"?String(r[k]).replace(".",","):r[k]??""))].map(r=>r.join(";")).join("\r\n")],{type:"text/csv"}))});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
+ draw();let eni=innerWidth;onresize=()=>{if(innerWidth==eni)return;eni=innerWidth;month(D.topics.find(t=>t.tag==topic));scatter(cur);hist(cur)}}
+fetch("data/latest.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(e=>{console.error(e);$("upd").textContent="Veri yüklenemedi. Sayfayı yenileyin."});
 </script></body></html>
