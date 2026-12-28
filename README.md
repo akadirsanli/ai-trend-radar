@@ -2,6 +2,8 @@
 
 GitHub'da yükselen yapay zekâ projelerini her gün otomatik tarayan ve istatistiklerini gösteren açık repo.
 
+**[Etkileşimli paneli aç →](https://akadirsanli.github.io/ai-trend-radar/)**
+
 <!-- STATS:START -->
 _Son güncelleme: 2026-12-28 05:04 UTC_
 
