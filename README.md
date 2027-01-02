@@ -5,11 +5,11 @@ GitHub'da yükselen yapay zekâ projelerini her gün otomatik tarayan ve istatis
 **[Etkileşimli paneli aç →](https://akadirsanli.github.io/ai-trend-radar/)**
 
 <!-- STATS:START -->
-_Son güncelleme: 2027-01-01 11:11 UTC_
+_Son güncelleme: 2027-01-02 10:28 UTC_
 
 | İzlenen proje | Toplam yıldız | Son 90 günde açılan | İzlenen konu |
 |---:|---:|---:|---:|
-| 3.714 | 32.665.264 | 2.074 | 12 |
+| 3.716 | 32.686.063 | 2.077 | 12 |
 
 ## 🚀 Yeni yıldızlar
 
@@ -17,48 +17,48 @@ _Son güncelleme: 2027-01-01 11:11 UTC_
 
 | # | Proje | Açıklama | ⭐ | Günlük ort. | Yaş (gün) |
 |---:|---|---|---:|---:|---:|
-| 1 | [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS… | 48.479 | 2.851,7 | 17 |
-| 2 | [DeadInternetStudios/wet-pixels](https://github.com/DeadInternetStudios/wet-pixels) | Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engin… | 4.527 | 2.263,5 | 2 |
-| 3 | [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blend… | 43.333 | 1.444,4 | 30 |
-| 4 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。 | 88.028 | 1.294,5 | 68 |
-| 5 | [yetone/alma](https://github.com/yetone/alma) | AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android | 8.538 | 1.067,2 | 8 |
-| 6 | [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv) | Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home. | 68.013 | 894,9 | 76 |
-| 7 | [context-dot-dev/blood-browser](https://github.com/context-dot-dev/blood-browser) | A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppet… | 6.072 | 867,4 | 7 |
-| 8 | [andrew-babo/gflow4ai](https://github.com/andrew-babo/gflow4ai) | GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any… | 2.166 | 722,0 | 3 |
-| 9 | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed fin… | 61.321 | 721,4 | 85 |
-| 10 | [saadkamal/opensky](https://github.com/saadkamal/opensky) | The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your des… | 10.204 | 566,9 | 18 |
-| 11 | [heydamir/unslop](https://github.com/heydamir/unslop) | A Claude skill that turns vibecoded, AI-looking UI into a designed interface | 36.161 | 565,0 | 64 |
-| 12 | [xraymemory/shrooms.md](https://github.com/xraymemory/shrooms.md) | LOG IN, TURN ON, FREAK OUT | 1.116 | 558,0 | 2 |
-| 13 | [anomalyco/bleed](https://github.com/anomalyco/bleed) | A design tool in your browser. Layout, photo editing, live shaders, and code on one canvas, for p… | 1.440 | 480,0 | 3 |
-| 14 | [51bodila/all-uncensored-ai](https://github.com/51bodila/all-uncensored-ai) | Your own uncensored AI on your computer or phone. One command checks your device, picks the best … | 10.027 | 455,8 | 22 |
-| 15 | [lymvista/DeskDive](https://github.com/lymvista/DeskDive) | Native Rust alternative to OpenAI Skydive (&lt;= 25 MiB) for Linux, macOS &amp; Windows. Reuse your codi… | 7.519 | 442,3 | 17 |
-| 16 | [colombo-77/Trapman](https://github.com/colombo-77/Trapman) | Endless honeypot maze for AI attack agents | 1.669 | 417,2 | 4 |
-| 17 | [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) | Rewrite your app in Rust, piece by piece, checked against the original at every step. Claude Code… | 19.049 | 414,1 | 46 |
-| 18 | [gary23w/f-ck_data_brokers](https://github.com/gary23w/f-ck_data_brokers) | f\*ck\_data\_brokers.py is a free, open-source Python script that sends opt-out and deletion request… | 14.869 | 413,0 | 36 |
-| 19 | [LiteLoaderCC/LiteloaderCC](https://github.com/LiteLoaderCC/LiteloaderCC) | 轻量简洁的Claude Code桌面端插件框架，内置反检测插件。Fuck Claude\! (╬▔皿▔)╯ | 3.593 | 399,2 | 9 |
-| 20 | [HKUDS/Game-Anything](https://github.com/HKUDS/Game-Anything) | Game-Anything: Play Games. Learn Anything | 10.237 | 393,7 | 26 |
+| 1 | [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS… | 48.975 | 2.720,8 | 18 |
+| 2 | [DeadInternetStudios/wet-pixels](https://github.com/DeadInternetStudios/wet-pixels) | Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engin… | 5.723 | 1.907,7 | 3 |
+| 3 | [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blend… | 43.977 | 1.418,6 | 31 |
+| 4 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。 | 89.446 | 1.296,3 | 69 |
+| 5 | [yetone/alma](https://github.com/yetone/alma) | AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android | 8.671 | 963,4 | 9 |
+| 6 | [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv) | Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home. | 68.264 | 886,5 | 77 |
+| 7 | [context-dot-dev/blood-browser](https://github.com/context-dot-dev/blood-browser) | A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppet… | 6.497 | 812,1 | 8 |
+| 8 | [yasirnoori/unslop-dashboard](https://github.com/yasirnoori/unslop-dashboard) | A Claude skill that turns a vibecoded dashboard into one that looks designed. | 1.564 | 782,0 | 2 |
+| 9 | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | Self-hosted autonomous penetration testing platform with replayable proof bundles, deterministic … | 62.206 | 723,3 | 86 |
+| 10 | [anomalyco/bleed](https://github.com/anomalyco/bleed) | A design tool in your browser. Layout, photo editing, live shaders, and code on one canvas, for p… | 2.374 | 593,5 | 4 |
+| 11 | [colombo-77/Trapman](https://github.com/colombo-77/Trapman) | Endless honeypot maze for AI attack agents | 2.814 | 562,8 | 5 |
+| 12 | [heydamir/unslop](https://github.com/heydamir/unslop) | A Claude skill that turns vibecoded, AI-looking UI into a designed interface | 36.460 | 560,9 | 65 |
+| 13 | [saadkamal/opensky](https://github.com/saadkamal/opensky) | The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your des… | 10.373 | 545,9 | 19 |
+| 14 | [andrew-babo/gflow4ai](https://github.com/andrew-babo/gflow4ai) | GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any… | 2.182 | 545,5 | 4 |
+| 15 | [51bodila/all-uncensored-ai](https://github.com/51bodila/all-uncensored-ai) | Your own uncensored AI on your computer or phone. One command checks your device, picks the best … | 10.268 | 446,4 | 23 |
+| 16 | [lymvista/DeskDive](https://github.com/lymvista/DeskDive) | Native Rust alternative to OpenAI Skydive (&lt;= 25 MiB) for Linux, macOS &amp; Windows. Reuse your codi… | 7.653 | 425,2 | 18 |
+| 17 | [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) | Rewrite your app in Rust, piece by piece, checked against the original at every step. Claude Code… | 19.177 | 408,0 | 47 |
+| 18 | [gary23w/f-ck_data_brokers](https://github.com/gary23w/f-ck_data_brokers) | f\*ck\_data\_brokers.py is a free, open-source Python script that sends opt-out and deletion request… | 15.075 | 407,4 | 37 |
+| 19 | [xraymemory/shrooms.md](https://github.com/xraymemory/shrooms.md) | LOG IN, TURN ON, FREAK OUT | 1.177 | 392,3 | 3 |
+| 20 | [ersinkoc/phonebox](https://github.com/ersinkoc/phonebox) | Turn an old Android phone into a desk panel and touch control deck for Windows, Linux and macOS: … | 21.816 | 389,6 | 56 |
 
 ## 📈 Son 1 günde en çok yıldız kazananlar
 
-_2026-12-31 kaydına göre fark_
+_2027-01-01 kaydına göre fark_
 
 | # | Proje | Kazanç | ⭐ |
 |---:|---|---:|---:|
-| 1 | [dkaraush/tinyasr](https://github.com/dkaraush/tinyasr) | +1.955 | 15.300 |
-| 2 | [stablyai/orca](https://github.com/stablyai/orca) | +1.570 | 229.006 |
-| 3 | [DeadInternetStudios/wet-pixels](https://github.com/DeadInternetStudios/wet-pixels) | +1.374 | 4.527 |
-| 4 | [hindsightai/flywheel](https://github.com/hindsightai/flywheel) | +1.369 | 1.485 |
-| 5 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | +1.296 | 88.028 |
-| 6 | [hindsightai/hindsight](https://github.com/hindsightai/hindsight) | +1.232 | 78.573 |
-| 7 | [shinyobjectz/raea](https://github.com/shinyobjectz/raea) | +1.110 | 10.029 |
-| 8 | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | +970 | 119.892 |
-| 9 | [anomalyco/bleed](https://github.com/anomalyco/bleed) | +949 | 1.440 |
-| 10 | [morluto/rea](https://github.com/morluto/rea) | +943 | 518.773 |
-| 11 | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | +927 | 61.321 |
-| 12 | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | +906 | 16.350 |
-| 13 | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | +874 | 227.740 |
-| 14 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | +806 | 33.504 |
-| 15 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | +610 | 177.627 |
+| 1 | [stablyai/orca](https://github.com/stablyai/orca) | +1.695 | 230.701 |
+| 2 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | +1.418 | 89.446 |
+| 3 | [dkaraush/tinyasr](https://github.com/dkaraush/tinyasr) | +1.380 | 16.680 |
+| 4 | [morluto/rea](https://github.com/morluto/rea) | +1.269 | 520.042 |
+| 5 | [DeadInternetStudios/wet-pixels](https://github.com/DeadInternetStudios/wet-pixels) | +1.196 | 5.723 |
+| 6 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | +1.157 | 34.661 |
+| 7 | [colombo-77/Trapman](https://github.com/colombo-77/Trapman) | +1.145 | 2.814 |
+| 8 | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | +1.036 | 228.776 |
+| 9 | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | +1.000 | 120.892 |
+| 10 | [anomalyco/bleed](https://github.com/anomalyco/bleed) | +934 | 2.374 |
+| 11 | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | +885 | 62.206 |
+| 12 | [openindo/openindo.com](https://github.com/openindo/openindo.com) | +836 | 1.245 |
+| 13 | [hindsightai/flywheel](https://github.com/hindsightai/flywheel) | +711 | 2.196 |
+| 14 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | +691 | 224.146 |
+| 15 | [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | +644 | 43.977 |
 
 > Günlük, haftalık ve aylık yıldız kazancı tabloları, yeterli günlük kayıt biriktikçe burada görünür.
 
@@ -70,18 +70,18 @@ _30 günlük sayılara yalnızca en az 1 yıldız almış projeler girer. Yeni p
 
 | Konu | Etiket | Son 30 gün | Önceki 30 gün | Değişim | Toplam proje |
 |---|---|---:|---:|---:|---:|
-| Bilgisayarlı görü | `computer-vision` | 1.356 | 1.178 | +%15,1 | 94.683 |
-| Robotik | `robotics` | 830 | 762 | +%8,9 | 36.388 |
-| Yerel modeller (Ollama) | `ollama` | 1.559 | 1.436 | +%8,6 | 45.698 |
-| MCP | `mcp` | 9.139 | 8.454 | +%8,1 | 181.329 |
-| Makine öğrenmesi | `machine-learning` | 1.852 | 1.749 | +%5,9 | 299.379 |
-| Metinden sese | `text-to-speech` | 714 | 692 | +%3,2 | 17.997 |
-| AI ajanları | `ai-agents` | 10.623 | 10.475 | +%1,4 | 619.314 |
-| Claude Code | `claude-code` | 9.979 | 10.479 | −%4,8 | 174.001 |
-| RAG | `rag` | 1.448 | 1.580 | −%8,4 | 84.793 |
-| Büyük dil modelleri | `llm` | 5.735 | 6.860 | −%16,4 | 233.930 |
-| Görsel üretimi | `image-generation` | 290 | 389 | −%25,4 | 12.472 |
-| Üretken AI | `generative-ai` | 511 | 701 | −%27,1 | 31.094 |
+| Bilgisayarlı görü | `computer-vision` | 1.367 | 1.177 | +%16,1 | 95.134 |
+| Yerel modeller (Ollama) | `ollama` | 1.583 | 1.437 | +%10,2 | 46.029 |
+| Robotik | `robotics` | 840 | 766 | +%9,7 | 36.586 |
+| Metinden sese | `text-to-speech` | 738 | 682 | +%8,2 | 18.139 |
+| MCP | `mcp` | 9.153 | 8.559 | +%6,9 | 182.836 |
+| Makine öğrenmesi | `machine-learning` | 1.887 | 1.767 | +%6,8 | 300.042 |
+| AI ajanları | `ai-agents` | 10.671 | 10.529 | +%1,3 | 621.286 |
+| Claude Code | `claude-code` | 9.943 | 10.430 | −%4,7 | 175.236 |
+| RAG | `rag` | 1.429 | 1.587 | −%10,0 | 85.227 |
+| Büyük dil modelleri | `llm` | 5.726 | 6.840 | −%16,3 | 234.931 |
+| Üretken AI | `generative-ai` | 512 | 700 | −%26,9 | 31.201 |
+| Görsel üretimi | `image-generation` | 285 | 396 | −%28,0 | 12.515 |
 
 ## 💻 Diller
 
